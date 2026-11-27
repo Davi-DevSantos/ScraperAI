@@ -1,82 +1,84 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AIScraper — Multi-Provedor</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <main id="app">
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIScraper - A Multi-Provider Web Scraper</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <script src="js/api.js" defer></script>
+    <script src="js/main.js" defer></script>
+    
+    <main id="app">
     <h1>AIScraper</h1>
-    <p>Extraia dados de qualquer site com IA — escolha o provedor e use sua própria chave.</p>
+    <p>Extract data from any website with AI — choose the provider and use your own key.</p>
 
-    <section id="health-section">
-      <button id="btn-health">Verificar API (/health)</button>
+    <!-- <section id="health-section">
+      <button id="btn-health">Check API (/health)</button>
       <pre id="health-out"></pre>
-    </section>
+    </section> -->
 
     <section id="scrape-section">
-      <h2>Extrair dados</h2>
       <form id="scrape-form">
         <label>
-          URL
-          <input id="url" type="url" placeholder="https://example.com" required>
+          URL        
+          <input id="url" type="url" placeholder="https://example.com" required> 
         </label>
 
         <label>
-          Prompt (o que extrair)
-          <textarea id="prompt" rows="3" placeholder="Extraia todos os produtos com nome e preço em JSON" required>Extraia o título e os preços em JSON</textarea>
+          Prompt (what to extract)
+          <textarea id="prompt" rows="3" placeholder="Extract all products with name and price in JSON" required>Extract the title and prices in JSON</textarea>
         </label>
 
-        <div class="row">
-          <label>
-            Provedor <span class="req">*</span>
-            <select id="provider" required>
-              <option value="openai">OpenAI</option>
-              <option value="anthropic">Anthropic</option>
-              <option value="gemini">Gemini</option>
-            </select>
-            <small>Escolha quem vai processar. Sua chave abaixo tem prioridade sobre o .env.</small>
-          </label>
+        <details id="advanced-options">
+          <summary>Advanced Options</summary>
+          <div class="row">
+            <label>
+              Provider <span class="req">*</span>
+              <select id="provider" required>
+                <option value="openai">OpenAI</option>
+                <option value="anthropic">Anthropic</option>
+                <option value="gemini">Gemini</option>
+              </select>
+              <small>Choose who will process. Your key below has priority over the .env.</small>
+            </label>
+
+            <label>
+              Model <span class="req">*</span>
+              <select id="model" required></select>
+              <small id="model-help"></small>
+            </label>
+          </div>
 
           <label>
-            Modelo <span class="req">*</span>
-            <select id="model" required></select>
-            <small id="model-help"></small>
+            Your API Key <span class="req">*</span>
+            <input id="apiKey" type="password" placeholder="sk-... / sk-ant-... / AIza..." required>
+            <small>Sent only in this request via body + header X-AI-API-Key, is not stored. Bypass of server API key.</small>
           </label>
-        </div>
 
-        <label>
-          Sua API Key <span class="req">*</span>
-          <input id="apiKey" type="password" placeholder="sk-... / sk-ant-... / AIza..." required>
-          <small>Enviada apenas nesta requisição via body + header X-AI-API-Key, não é armazenada. Bypass de API key do servidor.</small>
-        </label>
-
-        <div class="row">
-          <label>
-            Max tokens
-            <input id="maxTokens" type="number" min="1" max="128000" placeholder="2048">
-          </label>
-          <label>
-            Temperature
-            <input id="temperature" type="number" min="0" max="2" step="0.1" placeholder="0.2">
-          </label>
-        </div>
-
-        <button type="submit">Extrair</button>
+          <div class="row">
+            <label>
+              Max tokens
+              <input id="maxTokens" type="number" min="1" max="128000" placeholder="2048">
+            </label>
+            <label>
+              Temperature
+              <input id="temperature" type="number" min="0" max="2" step="0.1" placeholder="0.2">
+            </label>
+          </div>
+        </details>
+        <button type="submit">Extract</button>
       </form>
 
       <div id="status"></div>
       <pre id="result"></pre>
     </section>
 
-    <section id="providers-section">
-      <h3>Provedores disponíveis</h3>
+    <!-- <section id="providers-section">
+      <h3>Available Providers </h3>
       <pre id="providers-out"></pre>
-    </section>
+    </section> -->
   </main>
-  <script src="js/api.js"></script>
-  <script src="js/main.js"></script>
 </body>
 </html>

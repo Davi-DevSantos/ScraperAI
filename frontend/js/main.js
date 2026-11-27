@@ -79,11 +79,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const temperature = $("temperature").value !== "" ? Number($("temperature").value) : undefined;
 
     if (!provider || !model || !apiKey) {
-      if (statusEl) statusEl.textContent = "Preencha provedor, modelo e API Key";
+      if (statusEl) statusEl.textContent = "Fill in provider, model, and API key.";
       return;
     }
 
-    if (statusEl) statusEl.textContent = "Carregando...";
+    if (statusEl) statusEl.textContent = "Loading...";
     if (resultEl) resultEl.textContent = "";
 
     try {

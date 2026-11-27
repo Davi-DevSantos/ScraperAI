@@ -5,27 +5,34 @@ body {
   font-family: system-ui, sans-serif;
   margin: 0;
   padding: 1.5rem;
-  background: #f5f5f5;
-  color: #1a1a1a;
+  background: #1d1d1d;
+  color: #e0e0e0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 #app {
   max-width: 880px;
+  width: 100%;
   margin: 0 auto;
-  background: #fff;
+  background: #2d2d2d;
   padding: 1.5rem 1.8rem;
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0,0,0,.06);
 }
+#app h1, p { text-align: center }
 
 h1 { margin: 0 0 .3rem; font-size: 1.8rem; }
 h2 { margin-top: 1.2rem; font-size: 1.2rem; }
 h3 { margin-top: 1rem; font-size: 1rem; }
 
-section { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #eee; }
+section { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #444; }
 
 label { display: block; margin: .7rem 0 .3rem; font-weight: 600; font-size: .9rem; }
-label small { display: block; font-weight: 400; color: #666; font-size: .78rem; margin-top: .2rem; }
+label small { display: block; font-weight: 400; color: #888; font-size: .78rem; margin-top: .2rem; }
 
 input, textarea, select, button {
   width: 100%;
@@ -33,6 +40,18 @@ input, textarea, select, button {
   border: 1px solid #d0d0d0;
   border-radius: 8px;
   font: inherit;
+}
+
+
+#url, #prompt { background: transparent; color: #fff; border: 1px solid #555;}
+#url:focus, #prompt:focus { outline: none; border-color: #888; }
+
+#url:hover, #prompt:hover { animation: anim 1.5s infinite; box-shadow: 0 0 8px rgba(255,255,255,.1); }
+
+@keyframes anim {
+  0% { border-color: #555; }
+  50% { border-color: #888; }
+  100% { border-color: #555; }
 }
 
 textarea { resize: vertical; }
@@ -45,13 +64,23 @@ textarea { resize: vertical; }
 
 button {
   margin-top: 1rem;
-  background: #111;
-  color: #fff;
+  background: #fff;
+  color: #111;
   border: none;
   cursor: pointer;
   font-weight: 600;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+  transition: background .5s ease-in-out;
 }
-button:hover { background: #222; }
+button:hover { background: #ddd; }
+
+#advanced-options { margin-top: 1rem; transition: max-height .3s ease-in-out; overflow: hidden; }
+#advanced-options input:focus { outline: none; border-color: #888; }
+#advanced-options summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: .5rem;
+}
 
 pre {
   background: #f8f8f8;
@@ -65,3 +94,5 @@ pre {
 
 #status { margin-top: .8rem; font-weight: 600; }
 #status:empty { display: none; }
+
+#result {background: transparent;}
